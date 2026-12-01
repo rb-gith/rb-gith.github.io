@@ -69,6 +69,17 @@
     font-size: 14px; font-weight: 600; text-decoration: none;
   }
   .open:active { background: var(--orange-press); }
+  .sec { margin: 22px 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .sec:first-child { margin-top: 0; }
+  .app h2 .plain { color: var(--ink); }
+  /* "On request": not a link for now, just a label with an Instagram-style glyph */
+  .ask {
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    min-height: 36px; padding: 0 8px; border-radius: 6px;
+    border: 1px solid var(--line); color: var(--muted); background: var(--page);
+    font-size: 12px; white-space: nowrap;
+  }
+  .ask svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
   .tip { margin: 18px 0 0; padding: 12px; background: var(--head); border: 1px solid var(--line); border-radius: 8px; font-size: 13px; color: var(--muted); }
   .tip p { margin: 0 0 4px; }
@@ -95,49 +106,57 @@
 </header>
 
 <main class="wrap">
-  <ul class="apps" id="apps"></ul>
+  <div id="apps"></div>
   <div class="tip">
     <p data-t="tip">To install an app on your phone:</p>
     <p><b>Android</b> · <span data-t="tipAndroid">open it in Chrome, tap ⋮ and choose “Install app”.</span></p>
-    <p><b>iPhone</b> · <span data-t="tipIphone">open it in Safari, tap the Share button (the square with an arrow) and choose “Add to Home Screen”.</span></p>
-    <p data-t="tipAfter">It then works like any other app, even offline.</p>
+    <p><b>iPhone</b> · <span data-t="tipIphone">open it in Safari, tap the Share button (the square with an arrow) and choose “Add to Home Screen”.</span> <span data-t="tipAfter">It then works like any other app, even offline.</span></p>
   </div>
 </main>
 
 <footer class="wrap">
   <p><span data-t="madeBy">made by gionzana</span> · <a href="https://buymeacoffee.com/gionzana" data-t="coffee">☕ buy me a coffee</a></p>
-  <p><span data-t="codeOn">the code is on</span> <a href="https://github.com/rb-gith?tab=repositories">github</a></p>
 </footer>
 
 <script>
-  // To add a new app: add one line to APPS (newest first) and its text in both languages.
+  // To add a new app: add one line to APPS (any order: each section is sorted A–Z) and its text in both languages.
+  // Open apps give their repo; "On request" apps give only a local icon (icons/), so their address
+  // never appears on this page. Tela's own version is never shared.
   var BASE = 'https://rb-gith.github.io/';
+  var SECTIONS = ['everyday', 'calm', 'artists'];
   var APPS = [
-    { name: 'Sfumato',          repo: 'sfumato',
-      en: 'A colour wheel for matching colours, palettes to save and share, and colours from your photos.',
-      it: 'Una ruota dei colori per abbinarli, palette da salvare e condividere, e colori presi dalle tue foto.' },
-    { name: 'Tasca',            repo: 'tasca',
+    { name: 'Nduma',            repo: 'nduma',           sec: 'everyday',
+      en: 'A packing list that looks like a tidy spreadsheet.',
+      it: 'Una lista per la valigia che sembra un foglio di calcolo ordinato.' },
+    { name: 'Tasca',            repo: 'tasca',           sec: 'everyday',
       en: 'Your shop cards in your pocket: scan once, show the barcode at the till.',
       it: 'Le tue carte fedeltà in tasca: scansiona una volta, mostra il codice alla cassa.' },
-    { name: 'Tempo',            repo: 'tempo',
+    { name: 'Tempo',            repo: 'tempo',           sec: 'everyday',
       en: 'Log the hours you spend on each project, with totals per week, month and year.',
       it: 'Segna le ore dedicate a ogni progetto, con i totali per settimana, mese e anno.' },
-    { name: 'ELF',              repo: 'elf',
-      en: 'Gift ideas for Christmas, birthdays and every occasion, from idea to given.',
-      it: 'Idee regalo per Natale, compleanni e ogni occasione, dall’idea al regalo consegnato.' },
-    { name: 'Spines',           repo: 'spines',
-      en: 'Your books as colourful spines on a wooden shelf.',
-      it: 'I tuoi libri come dorsi colorati su una mensola di legno.' },
-    { name: 'Habits',           repo: 'habit-tracker_r',
+    { name: 'Habits',           repo: 'habit-tracker_r', sec: 'everyday',
       en: 'Tick your daily habits and watch the streaks and colours grow.',
       it: 'Spunta le tue abitudini quotidiane e guarda crescere serie e colori.' },
-    { name: 'Respira',          repo: 'respira',
+    { name: 'Elf',              icon: 'icons/elf.png',   sec: 'everyday',
+      en: 'Gift ideas for Christmas, birthdays and every occasion, from idea to given.',
+      it: 'Idee regalo per Natale, compleanni e ogni occasione, dall’idea al regalo consegnato.' },
+    { name: 'Spines',           icon: 'icons/spines.png', sec: 'everyday',
+      en: 'Your books as colourful spines on a wooden shelf.',
+      it: 'I tuoi libri come dorsi colorati su una mensola di legno.' },
+    { name: 'Respira',          repo: 'respira',         sec: 'calm',
       en: 'Calm, guided breathing exercises.',
       it: 'Esercizi di respirazione guidata, per ritrovare la calma.' },
-    { name: 'Particle Mahjong', repo: 'particle_m',
+    { name: 'Particle Mahjong', repo: 'particle_m',      sec: 'calm',
       en: 'Mahjong solitaire with particle physics tiles, and a science fact on every win.',
-      it: 'Mahjong solitario con tessere di fisica delle particelle, e una curiosità scientifica a ogni vittoria.' }
+      it: 'Mahjong solitario con tessere di fisica delle particelle, e una curiosità scientifica a ogni vittoria.' },
+    { name: 'Sfumato',          icon: 'icons/sfumato.png', sec: 'artists',
+      en: 'A colour wheel for matching colours, palettes to save and share, and colours from your photos.',
+      it: 'Una ruota dei colori per abbinarli, palette da salvare e condividere, e colori presi dalle tue foto.' },
+    { name: 'Tela',             icon: 'icons/tela.png',  sec: 'artists',
+      en: 'A catalogue of your artworks, with photos and details.',
+      it: 'Un catalogo delle tue opere, con foto e dettagli.' }
   ];
+  var IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>';
 
   var TEXT = {
     en: {
@@ -146,6 +165,9 @@
       coffeeTop: '☕ Buy me a coffee',
       coffeeJoke: 'No ads, so these apps run on coffee',
       open: 'Open',
+      ask: 'On request',
+      askLabel: 'available on request',
+      everyday: 'Everyday', calm: 'Calm and play', artists: 'For artists',
       tip: 'To install an app on your phone:',
       tipAndroid: 'open it in Chrome, tap ⋮ and choose “Install app”.',
       tipIphone: 'open it in Safari, tap the Share button (the square with an arrow) and choose “Add to Home Screen”.',
@@ -161,6 +183,9 @@
       coffeeTop: '☕ Offrimi un caffè',
       coffeeJoke: 'Niente pubblicità: queste app vanno a caffè',
       open: 'Apri',
+      ask: 'Su richiesta',
+      askLabel: 'disponibile su richiesta',
+      everyday: 'Tutti i giorni', calm: 'Calma e gioco', artists: 'Per artisti',
       tip: 'Per installare un’app sul telefono:',
       tipAndroid: 'aprila in Chrome, tocca ⋮ e scegli “Installa app”.',
       tipIphone: 'aprila in Safari, tocca il pulsante Condividi (il quadrato con la freccia) e scegli “Aggiungi alla schermata Home”.',
@@ -198,14 +223,30 @@
     btn.setAttribute('aria-label', t.otherLabel);
 
     var html = '';
-    for (var j = 0; j < APPS.length; j++) {
-      var a = APPS[j], url = BASE + a.repo + '/';
-      html += '<li class="app">' +
-        '<img src="' + url + 'icons/icon-192.png" alt="" width="48" height="48" loading="lazy">' +
-        '<div class="text"><h2><a href="' + url + '">' + esc(a.name) + '</a></h2>' +
-        '<p>' + esc(a[lang]) + '</p></div>' +
-        '<a class="open" href="' + url + '" aria-label="' + esc(t.open + ' ' + a.name) + '">' + esc(t.open) + '</a>' +
-        '</li>';
+    for (var s = 0; s < SECTIONS.length; s++) {
+      var list = APPS.filter(function (a) { return a.sec === SECTIONS[s]; })
+        .sort(function (x, y) { return x.name.localeCompare(y.name, lang); });
+      html += '<h2 class="sec">' + esc(t[SECTIONS[s]]) + '</h2><ul class="apps">';
+      for (var j = 0; j < list.length; j++) {
+        var a = list[j];
+        if (a.repo) {
+          var url = BASE + a.repo + '/';
+          html += '<li class="app">' +
+            '<img src="' + url + 'icons/icon-192.png" alt="" width="48" height="48" loading="lazy">' +
+            '<div class="text"><h2><a href="' + url + '">' + esc(a.name) + '</a></h2>' +
+            '<p>' + esc(a[lang]) + '</p></div>' +
+            '<a class="open" href="' + url + '" aria-label="' + esc(t.open + ' ' + a.name) + '">' + esc(t.open) + '</a>' +
+            '</li>';
+        } else {
+          html += '<li class="app">' +
+            '<img src="' + a.icon + '" alt="" width="48" height="48" loading="lazy">' +
+            '<div class="text"><h2><span class="plain">' + esc(a.name) + '</span></h2>' +
+            '<p>' + esc(a[lang]) + '</p></div>' +
+            '<span class="ask" aria-label="' + esc(a.name + ', ' + t.askLabel) + '">' + IG + esc(t.ask) + '</span>' +
+            '</li>';
+        }
+      }
+      html += '</ul>';
     }
     document.getElementById('apps').innerHTML = html;
   }
